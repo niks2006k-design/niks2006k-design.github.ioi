@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevins Strautiņš — Aukstie zvani & Outreach</title>
+<meta name="description" content="Profesionāli aukstie zvani uz komisijas pamata. Discovery zvanu rezervēšana. Saimnieciskās darbības veicējs Latvijā.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:    #111111;
+    --paper:  #FFFFFF;
+    --mid:    #444444;
+    --accent: #2563EB;
+    --rule:   #DDDDDD;
+    --white:  #FFFFFF;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Sora', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-id {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--mid);
+    text-transform: uppercase;
+  }
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 0.5rem 1rem;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-cta:hover { background: var(--ink); color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 7rem 2.5rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-left {}
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 2rem; height: 1px;
+    background: var(--mid);
+  }
+  h1 {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.75rem;
+  }
+  h1 em {
+    font-style: normal;
+    background: var(--accent);
+    padding: 0 0.15em;
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--mid);
+    line-height: 1.7;
+    max-width: 38ch;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    background: var(--ink);
+    color: var(--accent);
+    padding: 0.9rem 1.75rem;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-ghost {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 0.9rem 1.75rem;
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+  /* STATS PANEL */
+  .hero-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .stat-cell {
+    background: var(--paper);
+    padding: 2rem 1.75rem;
+  }
+  .stat-num {
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-num span { color: var(--accent); background: var(--ink); padding: 0 0.12em; }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  /* SECTION LAYOUT */
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    white-space: nowrap;
+  }
+  h2 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  /* PAKALPOJUMI */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .service-card {
+    background: var(--paper);
+    padding: 2.25rem 2rem;
+    transition: background 0.2s;
+  }
+  .service-card:hover { background: var(--ink); color: var(--paper); }
+  .service-card:hover .service-icon { color: var(--accent); }
+  .service-card:hover .service-desc { color: var(--rule); }
+  .service-icon {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--mid);
+    margin-bottom: 1.25rem;
+  }
+  .service-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  /* KOMISIJA */
+  .komisija-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .komisija-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .komisija-table th {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .komisija-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.95rem;
+  }
+  .komisija-table tr:last-child td { border-bottom: none; }
+  .komisija-rate {
+    font-family: var(--mono);
+    font-size: 1.4rem;
+    font-weight: 500;
+    background: var(--ink);
+    color: var(--accent);
+    padding: 0.1em 0.3em;
+  }
+  .komisija-note {
+    font-size: 0.88rem;
+    color: var(--mid);
+    line-height: 1.7;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    margin-top: 1.5rem;
+  }
+  .komisija-right {}
+  .bonus-block {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .bonus-block .bonus-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .bonus-block p {
+    font-size: 0.92rem;
+    color: var(--rule);
+    line-height: 1.65;
+  }
+  .bonus-block strong { color: var(--accent); }
+  .process-list {
+    list-style: none;
+    counter-reset: steps;
+  }
+  .process-list li {
+    counter-increment: steps;
+    display: flex; gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--mid);
+  }
+  .process-list li::before {
+    content: counter(steps, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--mid);
+    flex-shrink: 0;
+    padding-top: 0.25rem;
+  }
+  .process-list li span { color: var(--ink); font-weight: 600; display: block; margin-bottom: 0.2rem; }
+
+  /* JURIDISKĀ INFO */
+  .legal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .legal-block {}
+  .legal-block dt {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.5rem;
+  }
+  .legal-block dd {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .legal-notice {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--rule);
+    font-size: 0.82rem;
+    color: var(--mid);
+    line-height: 1.7;
+    font-family: var(--mono);
+  }
+
+  /* KONTAKTI */
+  .kontakti-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .kontakti-left h2 { margin-bottom: 1rem; }
+  .kontakti-left p {
+    color: var(--mid);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.95rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--rule);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .contact-link:hover { border-color: var(--ink); background: var(--white); }
+  .contact-link-type {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    min-width: 4rem;
+  }
+  .kontakti-right {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 2.5rem;
+  }
+  .kontakti-right .big-quote {
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .kontakti-right .big-quote em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .response-note {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #AAAAAA;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 1.5rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--mid);
+    text-transform: uppercase;
+  }
+  .footer-domain {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--mid);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 3rem; min-height: auto; padding-top: 6rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .komisija-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .legal-grid { grid-template-columns: 1fr 1fr; }
+    .kontakti-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    nav { padding: 1rem 1.5rem; }
+    section { padding: 3.5rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .hero-right { grid-template-columns: 1fr 1fr; }
+    .legal-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-ghost { text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-id">Kevins Strautiņš — S/D veicējs</span>
+  <a href="#kontakti" class="nav-cta">Sākt sadarbību →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <p class="eyebrow">Aukstie zvani & Outreach</p>
+    <h1>Rezervēju meetings.<br>Tu <em>slēdz</em> darījumus.</h1>
+    <p class="hero-sub">
+      Strādāju uz komisijas pamata — tavs risks ir nulle.
+      Es veicu aukstās sarunas, kvalificēju leachus un rezervēju discovery zvanus tieši tavā kalendārā.
+    </p>
+    <div class="hero-actions">
+      <a href="#kontakti" class="btn-primary">Sazināties</a>
+      <a href="#pakalpojumi" class="btn-ghost">Pakalpojumi</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-cell">
+      <div class="stat-num"><span>15%</span></div>
+      <div class="stat-label">Komisija maziem projektiem</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num"><span>11%</span></div>
+      <div class="stat-label">Vidēji projekti</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num"><span>8%</span></div>
+      <div class="stat-label">Lieliem projektiem</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">€<span>50</span></div>
+      <div class="stat-label">Bonuss par katriem €500</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAKALPOJUMI -->
+<section id="pakalpojumi">
+  <div class="section-header">
+    <span class="section-tag">Pakalpojumi</span>
+    <h2>Ko es daru tavā labā</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">01 — AUKSTIE ZVANI</div>
+      <div class="service-title">Cold Calling uz komisijas pamata</div>
+      <p class="service-desc">Veicu aukstās pārdošanas sarunas ar tava uzņēmuma mērķauditoriju. Maksā tikai tad, kad es pievedīnu ieņēmumus.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">02 — REZERVĒŠANA</div>
+      <div class="service-title">Discovery zvanu ieplānošana</div>
+      <p class="service-desc">Kvalificēju potenciālos klientus un rezervēju discovery zvanus tieši tavā vai tavas komandas kalendārā.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">03 — OUTREACH</div>
+      <div class="service-title">Outreach uzskaite & atskaite</div>
+      <p class="service-desc">Katru nedēļu saņem pārskatu par veiktajiem kontaktiem, to statusu un pipeline attīstību CRM vidē.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KOMISIJA -->
+<section id="komisija">
+  <div class="section-header">
+    <span class="section-tag">Komisija</span>
+    <h2>Samaksā tikai par rezultātu</h2>
+  </div>
+  <div class="komisija-grid">
+    <div class="komisija-left">
+      <table class="komisija-table">
+        <thead>
+          <tr>
+            <th>Projekta vērtība</th>
+            <th>Komisija</th>
+            <th>Piemērs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mazs projekts (&lt; €2 500)</td>
+            <td><span class="komisija-rate">15%</span></td>
+            <td>€1 800 → €270</td>
+          </tr>
+          <tr>
+            <td>Vidējs projekts (€2 500 – €7 500)</td>
+            <td><span class="komisija-rate">11%</span></td>
+            <td>€5 500 → €605</td>
+          </tr>
+          <tr>
+            <td>Liels projekts (&gt; €7 500)</td>
+            <td><span class="komisija-rate">8%</span></td>
+            <td>€14 000 → €1 120</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="komisija-note">
+        Komisija tiek aprēķināta no klienta faktiski samaksātās summas.
+        Izmaksas notiek 10 darba dienu laikā pēc klienta maksājuma saņemšanas.
+        Daļējas apmaksas gadījumā komisija proporcionāla.
+      </p>
+    </div>
+    <div class="komisija-right">
+      <div class="bonus-block">
+        <div class="bonus-label">Ikmēneša bonuss</div>
+        <p>Par katriem pilniem <strong>€500</strong> no piesaistītajiem klientu maksājumiem mēnesī — papildu <strong>+€50 bonuss</strong>. Nav maksimālā ierobežojuma.</p>
+      </div>
+      <ul class="process-list">
+        <li><div><span>Klients apmaksā projektu</span>Pasūtītājs saņem maksājumu.</div></li>
+        <li><div><span>Es izrakstu rēķinu</span>Kā saimnieciskās darbības veicējs izrakstu rēķinu par komisiju.</div></li>
+        <li><div><span>Izmaksa 10 d.d.</span>Komisija tiek pārskaitīta uz manu bankas kontu.</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- JURIDISKĀ INFORMĀCIJA -->
+<section id="juridiska">
+  <div class="section-header">
+    <span class="section-tag">Juridiskā informācija</span>
+    <h2>Rekvizīti</h2>
+  </div>
+  <dl class="legal-grid">
+    <div class="legal-block">
+      <dt>Vārds, Uzvārds</dt>
+      <dd>Kevins Strautiņš</dd>
+    </div>
+    <div class="legal-block">
+      <dt>Personas kods</dt>
+      <dd>04090620308</dd>
+    </div>
+    <div class="legal-block">
+      <dt>VID Reģistrācijas Nr. (S/D)</dt>
+      <dd>04090620308</dd>
+    </div>
+    <div class="legal-block">
+      <dt>Banka</dt>
+      <dd>Swedbank</dd>
+    </div>
+    <div class="legal-block">
+      <dt>Konta numurs (IBAN)</dt>
+      <dd>LV55HABA0551053059094</dd>
+    </div>
+    <div class="legal-block">
+      <dt>SWIFT / BIC</dt>
+      <dd>HABALV22XXX</dd>
+    </div>
+  </dl>
+  <p class="legal-notice">
+    Esmu reģistrēts Valsts ieņēmumu dienestā kā saimnieciskās darbības veicējs atbilstoši
+    Latvijas Republikas likumam "Par iedzīvotāju ienākuma nodokli". Pakalpojumu sniegšana
+    notiek uz pakalpojumu sniegšanas līguma pamata. PVN netiek piemērots, ja apgrozījums
+    nepārsniedz €50 000 gadā (sīkāk — atbilstoši PVN likuma 82.pantam).
+  </p>
+</section>
+
+<!-- KONTAKTI -->
+<section id="kontakti">
+  <div class="kontakti-inner">
+    <div class="kontakti-left">
+      <div class="section-header" style="margin-bottom:1.25rem;">
+        <span class="section-tag">Kontakti</span>
+        <h2>Sāksim</h2>
+      </div>
+      <p>Raksti vai zvani — paskaidro, kas ir tavs produkts un kurā tirgū strādā. Atbildu tajā pašā dienā.</p>
+      <div class="contact-links">
+        <a href="mailto:Kevins.strautins@gmail.com" class="contact-link">
+          <span class="contact-link-type">E-pasts</span>
+          Kevins.strautins@gmail.com
+        </a>
+        <a href="tel:+37129600599" class="contact-link">
+          <span class="contact-link-type">Tālrunis</span>
+          +371 29 600 599
+        </a>
+        <a href="https://kevincalls.online" class="contact-link">
+          <span class="contact-link-type">Vietne</span>
+          kevincalls.online
+        </a>
+      </div>
+    </div>
+    <div class="kontakti-right">
+      <p class="big-quote">
+        "Tu maksā tikai tad, kad<br>
+        <em>es atvedu naudu.</em><br>
+        Cits risks nav."
+      </p>
+      <p class="response-note">Atbilde: tajā pašā dienā</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2026 Kevins Strautiņš — Saimnieciskās darbības veicējs</span>
+  <span class="footer-domain">kevincalls.online</span>
+</footer>
+
+</body>
+</html>
